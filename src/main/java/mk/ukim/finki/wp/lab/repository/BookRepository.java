@@ -1,16 +1,11 @@
 package mk.ukim.finki.wp.lab.repository;
 
 import mk.ukim.finki.wp.lab.model.Book;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-public interface BookRepository {
-    List<Book> findAll();
-    List<Book> searchBooks(String text, Double rating);
+public interface BookRepository extends JpaRepository<Book, Long> {
 
-    Book findById(Long id);
-    Book save(Book book);
-    Book update(Long id, Book book);
-    void deleteById(Long id);
+    List<Book> findAllByAuthor_Id(Long authorId);
 }
-

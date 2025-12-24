@@ -1,26 +1,31 @@
 package mk.ukim.finki.wp.lab.model;
 
-import lombok.*;
-
+import jakarta.persistence.*;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
-@Getter
-@Setter
-
 @NoArgsConstructor
+@Entity
+@Table(name = "books")
 public class Book {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String title;
     private String genre;
-    private double averageRating;
+
+    private Double averageRating;
+
+    @ManyToOne
     private Author author;
 
-    public Book(Long id, String title, String genre, double averageRating, Author author) {
-        this.id = id;
+    public Book(String title, String genre, Double averageRating, Author author) {
         this.title = title;
         this.genre = genre;
         this.averageRating = averageRating;
         this.author = author;
     }
 }
-
