@@ -22,7 +22,7 @@ public class DataHolder {
     @PostConstruct
     public void init() {
 
-        // за да не се дуплира при секој restart
+        // mi praese problem
         if (authorRepository.count() > 0) {
             return;
         }

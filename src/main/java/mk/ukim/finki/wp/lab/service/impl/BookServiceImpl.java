@@ -1,29 +1,41 @@
 package mk.ukim.finki.wp.lab.service.impl;
 
-import mk.ukim.finki.wp.lab.bootstrap.DataHolder;
 import mk.ukim.finki.wp.lab.model.Author;
 import mk.ukim.finki.wp.lab.model.Book;
 import mk.ukim.finki.wp.lab.repository.AuthorRepository;
 import mk.ukim.finki.wp.lab.repository.BookRepository;
-import mk.ukim.finki.wp.lab.service.AuthorService;
 import mk.ukim.finki.wp.lab.service.BookService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-
 @Service
 public class BookServiceImpl implements BookService {
+
     private final BookRepository bookRepository;
     private final AuthorRepository authorRepository;
 
-    public BookServiceImpl(BookRepository bookRepository, AuthorRepository authorRepository) {
+    public BookServiceImpl(BookRepository bookRepository,
+                           AuthorRepository authorRepository) {
         this.bookRepository = bookRepository;
         this.authorRepository = authorRepository;
     }
 
     @Override
     public List<Book> listAll() {
+        return bookRepository.findAll();
+    }
+
+    @Override
+    public List<Book> searchBooks(String text, Double rating) {
+        boolean hasText = text != null && !text.isBlank();
+        boolean hasRating = rating != null;
+
+        if (hasText && hasRating) {
+            return bookRepository
+                    .findAllByTitleContainingIgnoreCaseAndAverageRatingGreaterThanEqual(text, rating);
+        }
+        // if emti daj shta dash site
         return bookRepository.findAll();
     }
 
@@ -35,7 +47,14 @@ public class BookServiceImpl implements BookService {
     @Override
     public Book save(String title, String genre, Double averageRating, Long authorId) {
         Author author = authorRepository.findById(authorId).orElse(null);
-        Book book = new Book(title, genre, averageRating, author);
+        if (author == null) return null;
+
+        Book book = new Book();
+        book.setTitle(title);
+        book.setGenre(genre);
+        book.setAverageRating(averageRating);
+        book.setAuthor(author);
+
         return bookRepository.save(book);
     }
 
@@ -45,6 +64,7 @@ public class BookServiceImpl implements BookService {
         if (book == null) return null;
 
         Author author = authorRepository.findById(authorId).orElse(null);
+        if (author == null) return null;
 
         book.setTitle(title);
         book.setGenre(genre);
@@ -64,4 +84,3 @@ public class BookServiceImpl implements BookService {
         return bookRepository.findAllByAuthor_Id(authorId);
     }
 }
-
