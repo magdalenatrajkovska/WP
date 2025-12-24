@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="mk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Books</title>
+</head>
+<body>
+
+<h1>Books</h1>
+
+<!-- error ако дојде од redirect:/books?error=... -->
+<div th:if="${hasError}">
+    <p style="color:red;" th:text="${error}">Error</p>
+</div>
+
+<p>
+    <a href="/books/book-form">Add new book</a>
+</p>
+
+<hr/>
+
+<table border="1" cellpadding="6">
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Genre</th>
+        <th>Rating</th>
+        <th>Author</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="b : ${books}">
+        <td th:text="${b.title}">Title</td>
+        <td th:text="${b.genre}">Genre</td>
+        <td th:text="${b.averageRating}">4.5</td>
+
+        <td>
+            <span th:text="${b.author != null ? b.author.name : 'N/A'}">Name</span>
+            <span th:text="${b.author != null ? b.author.surname : ''}">Surname</span>
+        </td>
+
+        <td>
+            <!-- EDIT -->
+            <a th:href="@{'/books/book-form/' + ${b.id}}">Edit</a>
+
+            <!-- DELETE (POST) -->
+            <form th:action="@{'/books/delete/' + ${b.id}}" method="post" style="display:inline;">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<hr/>
+
+<h2>Reserve a book</h2>
+
+<form method="post" action="/bookReservation">
+    <h3>Select a book</h3>
+
+    <div th:if="${books == null || books.size() == 0}">
+        <p>No books available.</p>
+    </div>
+
+    <div th:each="b : ${books}">
+        <label>
+            <input type="radio" name="bookTitle" th:value="${b.title}" required/>
+            <span th:text="${b.title}">Title</span>
+            —
+            <span th:text="${b.genre}">Genre</span>
+            —
+            <span th:text="${b.averageRating}">Rating</span>
+            —
+            <span th:text="${b.author != null ? (b.author.name + ' ' + b.author.surname) : 'N/A'}">Author</span>
+        </label>
+        <br/>
+    </div>
+
+    <hr/>
+
+    <label>
+        Number of copies:
+        <input type="number" name="numCopies" min="1" value="1" required/>
+    </label>
+    <br/><br/>
+
+    <label>
+        Reader name:
+        <input type="text" name="readerName" required/>
+    </label>
+    <br/><br/>
+
+    <label>
+        Reader address:
+        <input type="text" name="readerAddress" required/>
+    </label>
+    <br/><br/>
+
+    <button type="submit">Reserve</button>
+</form>
+
+</body>
+</html>

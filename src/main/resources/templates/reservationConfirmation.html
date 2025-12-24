@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="mk" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Reservation Confirmation</title>
+</head>
+<body>
+
+<h1>Reservation Confirmation</h1>
+
+<p><b>Client IP:</b> <span th:text="${clientIp}">127.0.0.1</span></p>
+
+<hr/>
+
+<p><b>Book:</b> <span th:text="${reservation.bookTitle}">Book1</span></p>
+<p><b>Reader:</b> <span th:text="${reservation.readerName}">Name</span></p>
+<p><b>Address:</b> <span th:text="${reservation.readerAddress}">Address</span></p>
+<p><b>Copies:</b> <span th:text="${reservation.numberOfCopies}">1</span></p>
+
+<hr/>
+
+<a href="/books">Back to books</a>
+
+</body>
+</html>
